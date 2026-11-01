@@ -42,7 +42,7 @@ DocFlow benchmarks performance across public receipt datasets and synthetic invo
 
 ### 2.1 Synthetic Invoices Generator
 To test multi-line business invoices across diverse global layouts and currencies (which public receipt datasets lack), DocFlow includes a synthetic generator (`scripts/generate_invoices.py`):
-- **Engine:** Jinja2 HTML templates rendered to PDF via WeasyPrint / ReportLab.
+- **Engine:** Jinja2 HTML templates rendered to PDF via ReportLab (chosen so Windows development does not require GTK).
 - **Data Generator:** `Faker` with fixed random seed.
 - **Coverage:** 4 distinct visual layouts (modern minimal, corporate classic, dual-column service, compact retail).
 - **Currencies Covered:** USD (`$`), EUR (`€`), GBP (`£`), PKR (`Rs`), AED (`AED`).
@@ -106,6 +106,9 @@ All datasets are converted into a standardized JSON schema by `scripts/convert_g
 - **Dev Split:** Used strictly for prompt engineering, threshold calibration sweeps, and error analysis.
 - **Test Split:** Sealed and held out until final benchmark generation. Never inspect, debug, or tune thresholds on the test split.
 - **Fixed Random Seed:** `SEED = 42` is enforced across all data splitters and synthetic generators to guarantee exact reproducibility across all machines.
+- **Source boundaries:** SROIE dev samples come only from `train`, SROIE test samples only from `test`; CORD dev samples come only from `validation`, CORD test samples only from `test`.
+- **Synthetic boundary:** Synthetic invoices are sampled without replacement from one generated pool, so no invoice can appear in both dev and test.
+- **Manifest outputs:** `evals/datasets/dev.jsonl` contains 180 records, `test.jsonl` contains 340 records, and `smoke.jsonl` contains 15 records selected from dev. Per-source manifests are written beside them for error analysis.
 
 ---
 
@@ -144,7 +147,7 @@ All datasets are converted into a standardized JSON schema by `scripts/convert_g
 | **Ground truth source** | Directly from `Faker` data models — 100% exact |
 | **Number of templates** | 4 (classic_table, modern_minimal, two_column, thermal_compact) |
 | **Currencies** | USD, EUR, GBP, PKR, AED |
-| **Total generated** | 500 (200 dev, 400 test) — runs locally with no internet |
+| **Generation guidance** | Generate at least 180 invoices; the splitter samples 60 for dev and 120 for test without replacement |
 | **Hard cases** | ~30% include: multi-line items, page overflow, European numbers, previous balance lines |
 
 ### 5.4 Currency Inference Note

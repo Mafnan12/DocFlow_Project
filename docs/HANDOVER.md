@@ -45,7 +45,24 @@ uv run python scripts/degrade_images.py --fraction 0.5 --seed 42
 
 Outputs are written under `data/synthetic/` and `data/ground_truth/` (both are intentionally git-ignored). The degradation manifest records the operation names and sampled parameters for each image.
 
-## 4. Threshold Calibration Runbook
+## 4. Reproducible Evaluation Splits
+
+After converting the public datasets and generating at least 180 synthetic invoices, create the fixed evaluation manifests:
+
+```bash
+uv run python scripts/make_splits.py --seed 42
+```
+
+The command writes JSONL manifests under `evals/datasets/`:
+
+- `dev.jsonl`: 180 documents used for prompt, threshold, and error-analysis work.
+- `test.jsonl`: 340 documents held out for final reporting.
+- `smoke.jsonl`: 15 documents selected only from `dev.jsonl` for quick checks.
+- `dev_<source>.jsonl` and `test_<source>.jsonl`: source-specific views for analysis.
+
+SROIE dev/test records are sampled from its train/test source files, CORD dev/test records from validation/test, and synthetic records are sampled without replacement from one pool. Keep `test.jsonl` sealed until the pipeline settings are frozen.
+
+## 5. Threshold Calibration Runbook
 
 To modify routing thresholds safely:
 1. Never modify thresholds directly based on test results.
