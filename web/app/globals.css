@@ -1347,6 +1347,28 @@ h1 em {
   text-transform: uppercase;
 }
 
+/* These come after the gate base rules on purpose: same specificity, later rule wins. */
+@media (max-width: 900px) {
+  .gate-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .gate-card {
+    padding: 20px;
+  }
+
+  .gate-steps li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .gate-steps li b {
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
