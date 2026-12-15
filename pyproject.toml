@@ -75,6 +75,11 @@ ignore = [
     "E501", # line too long (handled by formatter)
 ]
 
+[tool.ruff.lint.isort]
+# Without this, different ruff versions disagree on whether our own packages are
+# first-party or third-party, so import sorting flips between local, hook, and CI.
+known-first-party = ["docflow", "llmkit"]
+
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"

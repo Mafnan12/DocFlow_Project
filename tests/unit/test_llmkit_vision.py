@@ -1,10 +1,11 @@
 from typing import Any
 
 import pytest
+from pydantic import BaseModel
+
 from llmkit.cache import DiskLLMCache
 from llmkit.client import LLMClient, RateLimitError
 from llmkit.models import ImagePart
-from pydantic import BaseModel
 
 
 class DummyExtraction(BaseModel):

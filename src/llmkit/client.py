@@ -5,9 +5,9 @@ import time
 from collections.abc import Callable
 from typing import Any, TypeVar
 
-from docflow.settings import get_settings
 from pydantic import BaseModel
 
+from docflow.settings import get_settings
 from llmkit.cache import DiskLLMCache, compute_cache_key
 from llmkit.models import ImagePart, StructuredResult
 
